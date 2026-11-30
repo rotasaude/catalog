@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updatedAt": "2026-11-28",
+    "updatedAt": "2026-11-30",
     "cycles": [
       {
         "id": 1,
@@ -3966,6 +3966,86 @@
           "description": "O administrador ou o almoxarife do central baixa o modelo, envia a planilha e vê o relatório antes de aplicar: linhas com erro, produtos sem catálogo, locais sem CNES e totais por local. Aplicar e desfazer pedem o código do autenticador, e o desfazer só vale enquanto o local não teve outro movimento nem envio. A cidade grande importa por local.",
           "surfaces": [
             "secretaria"
+          ],
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "id": "27c",
+      "cycle": 2,
+      "name": "Insumos: diabetes e estomia",
+      "status": "validating",
+      "description": "A farmácia da unidade entrega tiras, lancetas, seringas e bolsas de estomia a quem está inscrito no programa, dentro da cota que a cidade define, sem receita a cada retirada. Esses materiais entram no mesmo estoque dos medicamentos, e o glicosímetro emprestado fica registrado com número de série e termo.",
+      "features": [
+        {
+          "id": "F-27.14",
+          "slug": "f-27.14",
+          "title": "Catálogo de materiais no estoque",
+          "benefit": "Tira, lanceta, seringa e bolsa no mesmo estoque.",
+          "description": "A equipe da plataforma carrega o catálogo de materiais do CATMAT, com a unidade de fornecimento de cada item. Os materiais passam a ter entrada, transferência, inventário e perda como os medicamentos, nos mesmos locais, e vão no envio à BNAFAR junto com eles.",
+          "surfaces": [
+            "plataforma",
+            "secretaria"
+          ],
+          "status": "validating",
+          "note": "Falta conferir a carga real do catálogo de materiais com os itens da cidade."
+        },
+        {
+          "id": "F-27.15",
+          "slug": "f-27.15",
+          "title": "Inscrição no programa",
+          "benefit": "O paciente entra no programa na consulta.",
+          "description": "O médico ou o enfermeiro inscreve o paciente no programa de diabetes ou de estomia durante a consulta, e a tela mostra a cota calculada. O farmacêutico também inscreve a partir de um laudo de fora, valendo por até 3 meses. Na entrada da cidade, os pacientes atuais chegam por planilha, conferida antes de aplicar.",
+          "surfaces": [
+            "secretaria"
+          ],
+          "status": "available"
+        },
+        {
+          "id": "F-27.16",
+          "slug": "f-27.16",
+          "title": "Cota e retirada na farmácia",
+          "benefit": "Cada paciente retira o que cabe no mês.",
+          "description": "A cidade define a cota de cada programa e perfil: uma quantidade fixa ou a conta da prescrição, com teto opcional. A farmácia vê o saldo de cada material, entrega em qualquer unidade e o sistema recusa o que passa da cota. A exceção só sai com a confirmação do farmacêutico e uma justificativa.",
+          "surfaces": [
+            "secretaria"
+          ],
+          "status": "available"
+        },
+        {
+          "id": "F-27.17",
+          "slug": "f-27.17",
+          "title": "Comodato de aparelhos",
+          "benefit": "O glicosímetro emprestado tem dono e número de série.",
+          "description": "A farmácia registra o empréstimo do glicosímetro ou do leitor com o número de série e o termo aceito, e depois a devolução, a troca do aparelho com defeito ou a perda. O aparelho não sai como consumo do estoque, e a tela da retirada mostra qual tira é compatível com ele.",
+          "surfaces": [
+            "secretaria"
+          ],
+          "status": "available"
+        },
+        {
+          "id": "F-27.18",
+          "slug": "f-27.18",
+          "title": "Bolsa de estomia no faturamento",
+          "benefit": "A bolsa entregue vira produção do mês.",
+          "description": "A bolsa é entregue nas unidades que a cidade marca como ponto de atenção à pessoa estomizada. Cada entrega vira um procedimento no BPA-I da competência, com o código SIGTAP da bolsa, e o teto mensal da tabela é conferido.",
+          "surfaces": [
+            "secretaria",
+            "bastidores"
+          ],
+          "status": "validating",
+          "note": "Falta conferir as regras da bolsa com a tabela SIGTAP da competência antes de faturar."
+        },
+        {
+          "id": "F-27.19",
+          "slug": "f-27.19",
+          "title": "Linha do tempo e inativação",
+          "benefit": "O histórico mostra o programa, e quem some sai da lista.",
+          "description": "A inscrição, a renovação e o encerramento aparecem na linha do tempo do paciente. A inscrição sem retirada por 6 meses fica inativa, e volta na consulta seguinte.",
+          "surfaces": [
+            "secretaria",
+            "bastidores"
           ],
           "status": "available"
         }
