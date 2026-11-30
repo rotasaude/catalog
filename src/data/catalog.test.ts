@@ -425,14 +425,14 @@ describe("módulo 27a", () => {
     expect(findFeature("f-27.6")?.feature.description).toMatch(/só o farmacêutico/);
     expect(findFeature("f-27.7")?.feature.description).toMatch(/90 dias/);
     const text = JSON.stringify(m27);
-    expect(text).not.toMatch(/BNAFAR|H[óo]rus|SNGPC|Farm[áa]cia Popular|licita|empenho|compras? |insumo|material|automaticamente|disponibilidade para o cidad/i);
+    expect(text).not.toMatch(/BNAFAR|H[óo]rus|SNGPC|Farm[áa]cia Popular|licita|empenho|compras? |automaticamente|disponibilidade para o cidad/i);
   });
 });
 
 describe("módulo 28", () => {
-  it("entra no ciclo 2 depois do 27a: ficha do e-SUS e metas em validação, nada do que ficou fora da entrega", () => {
+  it("entra no ciclo 2 depois do 27c: ficha do e-SUS e metas em validação, nada do que ficou fora da entrega", () => {
     const ids = catalog.modules.map((m) => m.id);
-    expect(ids.indexOf("28")).toBe(ids.indexOf("27b") + 1);
+    expect(ids.indexOf("28")).toBe(ids.indexOf("27c") + 1);
     expect(ids.indexOf("29")).toBe(ids.indexOf("28") + 1);
     const m28 = catalog.modules.find((m) => m.id === "28")!;
     expect(m28.cycle).toBe(2);
@@ -635,7 +635,7 @@ describe("módulo 27b", () => {
   it("entra no ciclo 2 depois do 27a: envio à BNAFAR em validação até a homologação real", () => {
     const ids = catalog.modules.map((m) => m.id);
     expect(ids.indexOf("27b")).toBe(ids.indexOf("27a") + 1);
-    expect(ids.indexOf("28")).toBe(ids.indexOf("27b") + 1);
+    expect(ids.indexOf("27c")).toBe(ids.indexOf("27b") + 1);
     const m = catalog.modules.find((x) => x.id === "27b")!;
     expect(m.cycle).toBe(2);
     expect(m.status).toBe("validating");
@@ -671,5 +671,27 @@ describe("módulo 26c", () => {
     for (const n of [11, 12]) expect(findFeature(`f-26.${n}`)?.feature.status).toBe("available");
     expect(findFeature("f-26.8")?.feature.surfaces).toEqual(["plataforma", "secretaria"]);
     expect(findFeature("f-26.11")?.feature.description).toMatch(/não mostra o paciente/);
+  });
+});
+
+describe("módulo 27c", () => {
+  it("entra no ciclo 2 depois do 27b: insumos com cota, comodato e bolsa de estomia em validação até o SIGTAP", () => {
+    const ids = catalog.modules.map((m) => m.id);
+    expect(ids.indexOf("27c")).toBe(ids.indexOf("27b") + 1);
+    expect(ids.indexOf("28")).toBe(ids.indexOf("27c") + 1);
+    const m = catalog.modules.find((x) => x.id === "27c")!;
+    expect(m.cycle).toBe(2);
+    expect(m.status).toBe("validating");
+    expect(m.name).toBe("Insumos: diabetes e estomia");
+    expect(m.features.map((f) => f.id)).toEqual(Array.from({ length: 6 }, (_, i) => `F-27.${i + 14}`));
+    for (const n of [15, 16, 17, 19]) expect(findFeature(`f-27.${n}`)?.feature.status).toBe("available");
+    expect(findFeature("f-27.14")?.feature.status).toBe("validating");
+    expect(findFeature("f-27.14")?.feature.note).toMatch(/catálogo de materiais/);
+    expect(findFeature("f-27.18")?.feature.status).toBe("validating");
+    expect(findFeature("f-27.18")?.feature.note).toMatch(/SIGTAP/);
+    expect(findFeature("f-27.14")?.feature.surfaces).toEqual(["plataforma", "secretaria"]);
+    expect(findFeature("f-27.16")?.feature.description).toMatch(/recusa o que passa da cota/);
+    expect(findFeature("f-27.17")?.feature.description).toMatch(/não sai como consumo/);
+    expect(JSON.stringify(m)).not.toMatch(/fralda|preservativo|Farm[áa]cia Popular|compras? |sensor/i);
   });
 });
